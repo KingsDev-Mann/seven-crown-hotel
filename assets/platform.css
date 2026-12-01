@@ -1,0 +1,30 @@
+:root{--hotel-orange:#e96b16;--hotel-dark:#111827;--hotel-cream:#fff8f1;--hotel-muted:#64748b}
+body{font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#f8fafc;color:#172033}
+.platform-nav{background:var(--hotel-dark)}
+.platform-brand{font-weight:800;letter-spacing:.08em;color:#fff!important}
+.platform-hero{background:linear-gradient(135deg,#111827 0%,#24344d 55%,#e96b16 160%);color:#fff;padding:5rem 0 4rem}
+.platform-hero h1{font-weight:800;letter-spacing:-.04em}
+.booking-card,.dashboard-card{border:0;border-radius:18px;box-shadow:0 15px 45px rgba(15,23,42,.1)}
+.booking-card{margin-top:-3rem;position:relative}
+.section-label{color:var(--hotel-orange);font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:.75rem}
+.room-option{border:1px solid #e2e8f0;border-radius:14px;transition:.2s;height:100%}
+.room-option:hover,.room-option.selected{border-color:var(--hotel-orange);box-shadow:0 8px 25px rgba(233,107,22,.15)}
+.room-option img{height:170px;object-fit:cover;border-radius:14px 14px 0 0}
+.service-chip{border:1px solid #e2e8f0;border-radius:12px;padding:12px;background:#fff;cursor:pointer}
+.service-chip:has(input:checked){border-color:var(--hotel-orange);background:#fff7ed}
+.experience-panel{background:linear-gradient(135deg,#fff7ed,#ffffff);border:1px solid #fed7aa;border-radius:22px}
+.eyebrow{color:var(--hotel-orange);font-size:.75rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.experience-panel h3{font-weight:800;letter-spacing:-.025em}
+.experience-pill{background:#fff;border:1px solid #fed7aa;border-radius:999px;color:#9a3412;padding:.55rem .8rem;font-size:.85rem;font-weight:700}
+.btn-warning{background:var(--hotel-orange);border-color:var(--hotel-orange);color:#fff}.btn-warning:hover{background:#c6530c;border-color:#c6530c;color:#fff}
+.form-control:focus,.form-select:focus{border-color:var(--hotel-orange);box-shadow:0 0 0 .2rem rgba(233,107,22,.15)}
+.booking-step{display:flex;align-items:center;gap:.6rem;color:#94a3b8;font-size:.85rem;font-weight:700}.booking-step.active{color:var(--hotel-orange)}.booking-step span{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;background:#e2e8f0;color:#475569}.booking-step.active span{background:var(--hotel-orange);color:#fff}
+.booking-divider{height:1px;background:#e2e8f0;flex:1}
+.dashboard-shell{min-height:100vh;background:#f1f5f9}
+.dashboard-sidebar{background:#111827;color:#cbd5e1;min-height:100vh}
+.dashboard-sidebar a{color:#cbd5e1;text-decoration:none;display:block;padding:.7rem 1rem;border-radius:9px}
+.dashboard-sidebar a:hover,.dashboard-sidebar a.active{background:#26354d;color:#fff}
+.metric{border:0;border-radius:16px;box-shadow:0 8px 25px rgba(15,23,42,.06)}
+.metric-value{font-size:2rem;font-weight:800}
+.status{border-radius:999px;padding:.25rem .6rem;font-size:.75rem;font-weight:700}
+.status-confirmed{background:#dcfce7;color:#166534}.status-pending{background:#fef3c7;color:#92400e}.status-open{background:#dbeafe;color:#1d4ed8}

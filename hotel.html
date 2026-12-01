@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>7 CROWN HOTEL</title>
+
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.7.0/css/all.css">
+
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- AOS -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+<style>
+:root{
+  --brand:#ff6a00; /* orange theme */
+  --bg:#ffffff;
+  --text:#0b0b0b;
+  --muted:#666;
+}
+
+body {
+  font-family: 'Roboto', sans-serif;
+  background:var(--bg);
+  color:var(--text);
+}
+
+/* PRELOADER */
+#preloader{
+  position:fixed;top:0;left:0;
+  width:100%;height:100%;
+  background:var(--brand);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:9999;
+}
+#preloader .logo-wrap{
+  text-align:center;color:#fff;
+}
+#preloader .loader{
+  margin-top:18px;
+  width:48px;height:48px;
+  border:5px solid rgba(255,255,255,.25);
+  border-top:5px solid #fff;
+  border-radius:50%;
+  animation:spin 1s linear infinite;
+}
+@keyframes spin{100%{transform:rotate(360deg)}}
+
+/* LOGO CENTERED */
+#logocontainer{
+  text-align:center;
+  padding:18px 0;
+}
+#logocontainer img{
+  max-height:180px;
+  object-fit:contain;
+}
+
+/* NAVBAR */
+.navbar-dark.bg-black{background:#000!important}
+.navbar-nav .nav-link{color:#fff!important}
+
+/* CHAT ICON */
+.navbar .chat-btn{background:transparent;border:none;color:#fff;font-size:20px}
+
+/* CAROUSEL */
+.carousel-inner img,.carousel-inner video{
+  height:520px;object-fit:cover;
+}
+.carousel-caption{background:rgba(0,0,0,.6);border-radius:10px}
+
+/* BOOKING */
+#travel_info{
+  display:flex;flex-wrap:wrap;
+  gap:10px;justify-content:center;
+  padding:18px;background:#000;border-radius:10px
+}
+#travel_info input,#travel_info button{
+  padding:10px;border-radius:5px;border:none
+}
+#travel_info button{
+  background:var(--brand);color:#fff;font-weight:600;border:none
+}
+
+/* ROOMS */
+.room-card{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  box-shadow:0 8px 20px rgba(0,0,0,.08);
+  border-radius:10px;overflow:hidden;
+}
+.room-card img{height:240px;object-fit:cover}
+.room-card .card-body{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:18px}
+
+/* GALLERY */
+.gallery img{
+  height:200px;object-fit:cover;width:100%;border-radius:10px;box-shadow:0 6px 15px rgba(0,0,0,.12);cursor:pointer;
+}
+
+/* GALLERY MODAL SMALL IMAGE */
+#galleryModal .modal-dialog{max-width:760px}
+#galleryModalImg{max-height:420px;object-fit:cover;border-radius:8px}
+
+/* ROOM MODAL */
+#roomModal .modal-dialog{max-width:900px}
+.room-info{font-size:15px;color:var(--muted)}
+.room-amenities{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.room-amenities span{background:#f4f4f4;padding:6px 10px;border-radius:6px;font-size:13px}
+
+/* PAYMENT FORM */
+.form-control:focus{box-shadow:none}
+
+/* STATS */
+.stats {
+  background:linear-gradient(90deg, rgba(255,250,245,1), rgba(255,255,255,1));
+  padding:40px 18px;border-radius:12px;
+}
+.stat-item {text-align:center;padding:18px}
+.stat-item h3{font-size:34px;margin:0}
+.stat-item p{margin:0;color:var(--muted)}
+
+/* ABOUT */
+.about-img{max-height:300px;object-fit:contain;border-radius:12px}
+
+/* BUTTONS */
+.btn-cta{background:var(--brand);color:#fff;border:none}
+.btn-cta:hover{opacity:.95}
+
+/* FOOTER */
+footer{background:#000;color:#fff;padding:50px 0 20px}
+footer a{color:#fff;text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+/* FAQ in footer */
+.faq-item button{width:100%;text-align:left}
+
+@media(max-width:768px){
+.carousel-inner img,.carousel-inner video{height:320px}
+#travel_info{flex-direction:column}
+.room-card img{height:180px}
+}
+</style>
+</head>
+<body>
+
+<!-- PRELOADER -->
+<div id="preloader">
+  <div class="logo-wrap">
+    <img src="image/hotellog.png" alt="7 Crown Logo" style="height:70px;object-fit:contain">
+    <div class="loader"></div>
+  </div>
+</div>
+
+<!-- LOGO -->
+<div id="logocontainer" class="container" data-aos="fade-down">
+  <img src="image/hotellog.png" alt="Hotel Logo" class="img-fluid">
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-black sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="hotel.html">7 CROWN HOTEL</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#nav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-center">
+        <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="rooms.html">Rooms</a></li>
+        <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+        <li class="nav-item"><a class="nav-link" href="booking.html">Book Now</a></li>
+        <li class="nav-item"><a class="nav-link" href="login.html">Guest Login</a></li>
+        <li class="nav-item"><a class="nav-link" href="admin.html">Staff Portal</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        <li class="nav-item ms-2">
+          <!-- Chatbot trigger on nav -->
+          <button class="chat-btn" id="openChat" title="Open Crown AI Concierge" aria-label="Open Crown AI Concierge"><i class="fas fa-magic"></i></button>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO (3 videos) -->
+<div class="container-fluid mt-3" data-aos="fade-up">
+  <div id="heroCarousel" class="carousel slide" data-bs-ride="carousel">
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <video class="d-block w-100" autoplay muted loop playsinline>
+          <source src="image/introvid.mp4" type="video/mp4">
+        </video>
+        <div class="carousel-caption d-none d-md-block">
+          <h3>Welcome to 7 Crown</h3>
+          <p>Luxury & comfort redefined</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <video class="d-block w-100" autoplay muted loop playsinline>
+          <source src="image/Customerservice.mp4" type="video/mp4">
+        </video>
+        <div class="carousel-caption d-none d-md-block">
+          <h3>Relax & Enjoy</h3>
+          <p>Elegant rooms and great service</p>
+        </div>
+      </div>
+      <div class="carousel-item">
+        <video class="d-block w-100" autoplay muted loop playsinline>
+          <source src="image/Wine.mp4" type="video/mp4">
+        </video>
+        <div class="carousel-caption d-none d-md-block">
+          <h3>Food & Events</h3>
+          <p>Exquisite dining & event spaces</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+      <span class="visually-hidden">Previous</span>
+    </button>
+    <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+      <span class="visually-hidden">Next</span>
+    </button>
+  </div>
+</div>
+
+<!-- BOOKING -->
+<div id="booking" class="container mt-5" data-aos="fade-up">
+  <h3 class="text-center mb-3">Book Your Stay</h3>
+  <p class="text-center text-muted">Rooms, VIP suites, airport pickup, dining, spa, and event services in one booking.</p>
+  <div id="travel_info">
+    <input type="date" id="homeCheckIn" aria-label="Check-in date">
+    <input type="date" id="homeCheckOut" aria-label="Check-out date">
+    <input type="number" id="homeGuests" placeholder="Guests" min="1" value="1" aria-label="Guests">
+    <select id="homeRoomType" aria-label="Room type" class="form-select" style="max-width:220px">
+      <option value="">Any room or suite</option>
+      <option>Deluxe Room</option>
+      <option>Executive Suite</option>
+      <option>Presidential Suite</option>
+      <option>VIP Residence</option>
+    </select>
+    <a class="btn btn-cta" href="booking.html">Plan My Stay</a>
+  </div>
+</div>
+
+<!-- SIGNATURE EXPERIENCE -->
+<section class="container mt-5" data-aos="fade-up">
+  <div class="experience-panel p-4 p-lg-5">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-7">
+        <span class="eyebrow">The 7 Crown experience</span>
+        <h3 class="mt-2">More than a room. A stay designed around you.</h3>
+        <p class="mb-0 text-muted">From airport arrival to late checkout, our concierge team helps you plan the moments that make a trip worth remembering.</p>
+      </div>
+      <div class="col-lg-5 d-flex flex-wrap gap-2 justify-content-lg-end">
+        <span class="experience-pill">24/7 reception</span>
+        <span class="experience-pill">Airport pickup</span>
+        <span class="experience-pill">Private dining</span>
+        <span class="experience-pill">VIP access</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<div id="rooms" class="container mt-5">
+  <h3 class="text-center mb-4" data-aos="fade-up">Our Rooms & Suites</h3>
+  <div class="row g-4">
+    <div class="col-md-4" data-aos="zoom-in">
+      <div class="card room-card">
+        <img src="image/room1.jpg" class="card-img-top" alt="Deluxe Room">
+        <div class="card-body">
+          <div>
+            <h5>Deluxe Room</h5>
+            <p>Queen bed, Free WiFi, City View.</p>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <button class="btn btn-cta open-room-modal" data-room-title="Deluxe Room" data-room-img="image/room1.jpg" data-room-desc="Queen bed, complimentary WiFi, city view, 32-inch TV, ensuite bathroom." data-room-price="25000" data-room-capacity="2">View Details</button>
+            <small class="text-muted">₦25,000 / night</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4" data-aos="zoom-in" data-aos-delay="150">
+      <div class="card room-card">
+        <img src="image/room2.jpg" class="card-img-top" alt="Executive Suite">
+        <div class="card-body">
+          <div>
+            <h5>Executive Suite</h5>
+            <p>Luxury living area & sea view.</p>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <button class="btn btn-cta open-room-modal" data-room-title="Executive Suite" data-room-img="image/room2.jpg" data-room-desc="Spacious suite with living area, sea view, king-size bed, minibar, and complimentary breakfast." data-room-price="45000" data-room-capacity="3">View Details</button>
+            <small class="text-muted">₦45,000 / night</small>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4" data-aos="zoom-in" data-aos-delay="300">
+      <div class="card room-card">
+        <img src="image/room3.jpg" class="card-img-top" alt="Presidential Suite">
+        <div class="card-body">
+          <div>
+            <h5>Presidential Suite</h5>
+            <p>Private Jacuzzi & Butler service.</p>
+          </div>
+          <div class="d-flex justify-content-between align-items-center">
+            <button class="btn btn-cta open-room-modal" data-room-title="Presidential Suite" data-room-img="image/room3.jpg" data-room-desc="Top-floor suite with private jacuzzi, butler service, panoramic view, and private dining." data-room-price="120000" data-room-capacity="4">View Details</button>
+            <small class="text-muted">₦120,000 / night</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats section after rooms -->
+  <div class="container mt-5" data-aos="fade-up">
+    <div class="stats row g-3 justify-content-center" id="statsSection">
+      <div class="col-md-3 stat-item" data-aos="fade-up">
+        <h3 class="counter" data-key="guestsServed">0</h3>
+        <p>Guests Served</p>
+      </div>
+      <div class="col-md-3 stat-item" data-aos="fade-up" data-aos-delay="100">
+        <h3 class="counter" data-key="roomsAvailable">0</h3>
+        <p>Rooms Available</p>
+      </div>
+      <div class="col-md-3 stat-item" data-aos="fade-up" data-aos-delay="200">
+        <h3 class="counter" data-key="awardsWon">0</h3>
+        <p>Awards Won</p>
+      </div>
+      <div class="col-md-3 stat-item" data-aos="fade-up" data-aos-delay="300">
+        <h3 class="counter" data-key="positiveReviews">0</h3>
+        <p>Positive Reviews (%)</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT US -->
+<div class="container mt-5">
+  <div class="row align-items-center g-4" data-aos="fade-up">
+    <div class="col-md-5 text-center">
+      <img src="image/hotellog.png" alt="7 Crown Logo" class="about-img img-fluid">
+    </div>
+    <div class="col-md-7">
+      <h3>About Us</h3>
+      <p class="lead">7 Crown Hotel is dedicated to delivering premium hospitality services with a warm and personal touch. Located in the heart of Lagos, we combine modern comfort with elegant design, exceptional dining, and attentive service to make every stay memorable.</p>
+      <p>Whether you're here for business, leisure, or events, our experienced team ensures you have everything you need. From expertly-prepared meals to tailored event planning, we pride ourselves on attention to detail.</p>
+      <a href="#contact" class="btn btn-outline-dark mt-2">Contact Us</a>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY -->
+<div id="gallery" class="container mt-5">
+  <h3 class="text-center mb-4" data-aos="fade-up">Gallery</h3>
+  <div class="row g-4 gallery">
+    <!-- Each image includes data attributes used to populate the modal -->
+    <div class="col-md-4" data-aos="fade-up">
+      <img src="image/OIP.jpg" alt="Hotel Lobby" class="img-fluid gallery-item"
+           data-title="Lobby Lounge" data-desc="Our welcoming lobby lounge with comfortable seating and live piano on weekends.">
+    </div>
+    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+      <img src="image/OIP2.jpg" alt="Pool View" class="img-fluid gallery-item"
+           data-title="Rooftop Pool" data-desc="Infinity pool with panoramic city views — perfect for sunrise swims.">
+    </div>
+    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+      <img src="image/view1.jpeg" alt="Restaurant" class="img-fluid gallery-item"
+           data-title="Fine Dining" data-desc="Our in-house restaurant serves continental and local favorites prepared by our chefs.">
+    </div>
+
+    <div class="col-md-4" data-aos="fade-up">
+      <img src="image/view3.jpeg" alt="Event Hall" class="img-fluid gallery-item"
+           data-title="Event Hall" data-desc="Flexible event spaces for weddings, conferences, and private gatherings.">
+    </div>
+    <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+      <img src="image/view4.jpeg" alt="Suite Interior" class="img-fluid gallery-item"
+           data-title="Suite Interiors" data-desc="Elegant suite interiors with modern amenities and thoughtful details.">
+    </div>
+    <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+      <img src="image/view2.jpeg" alt="Breakfast" class="img-fluid gallery-item"
+           data-title="Breakfast Buffet" data-desc="Start your day with a rich and varied breakfast spread.">
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER / CONTACT + FAQ in footer -->
+<footer id="contact" class="mt-5">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-md-4">
+        <h5>7 Crown Hotel</h5>
+        <p>Luxury & comfort redefined. We offer premium hospitality services with world-class facilities.</p>
+      </div>
+      <div class="col-md-4">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="#">Home</a></li>
+          <li><a href="#rooms">Rooms</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#booking">Booking</a></li>
+        </ul>
+      </div>
+      <div class="col-md-4">
+        <h5>Contact</h5>
+        <p><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</p>
+        <p><i class="fas fa-phone"></i> +234 800 000 0000</p>
+        <p><i class="fas fa-envelope"></i> info@7crownhotel.com</p>
+        <div>
+          <a href="#"><i class="fab fa-facebook fa-lg me-2"></i></a>
+          <a href="#"><i class="fab fa-twitter fa-lg me-2"></i></a>
+          <a href="#"><i class="fab fa-instagram fa-lg"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <hr class="mt-4">
+
+    <div class="row mt-3">
+      <div class="col-md-8">
+        <h5 class="text-white">Frequently Asked Questions</h5>
+        <div class="accordion" id="footerFaq">
+          <div class="accordion-item faq-item">
+            <h2 class="accordion-header" id="faqOne">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="false" aria-controls="collapseOne">
+                What is check-in and check-out time?
+              </button>
+            </h2>
+            <div id="collapseOne" class="accordion-collapse collapse" aria-labelledby="faqOne" data-bs-parent="#footerFaq">
+              <div class="accordion-body">Check-in is from 2:00 PM and check-out is until 12:00 PM. Early check-in subject to availability.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item faq-item">
+            <h2 class="accordion-header" id="faqTwo">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                Do you allow pets?
+              </button>
+            </h2>
+            <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="faqTwo" data-bs-parent="#footerFaq">
+              <div class="accordion-body">Pets are allowed in selected rooms. Please contact reception for assistance and charges.</div>
+            </div>
+          </div>
+
+          <div class="accordion-item faq-item">
+            <h2 class="accordion-header" id="faqThree">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                Is breakfast included?
+              </button>
+            </h2>
+            <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="faqThree" data-bs-parent="#footerFaq">
+              <div class="accordion-body">Some rates include breakfast; check your booking details or contact us to add breakfast to your stay.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4 text-end">
+        <p class="mb-1">&copy; 2025 7 Crown Hotel. All Rights Reserved.</p>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ROOM DETAILS MODAL -->
+<div class="modal fade" id="roomModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="roomModalTitle">Room</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-3">
+          <div class="col-md-6">
+            <img src="" alt="" id="roomModalImg" class="img-fluid w-100" style="border-radius:8px;max-height:420px;object-fit:cover">
+          </div>
+          <div class="col-md-6">
+            <h4 id="roomModalTitleInner"></h4>
+            <p id="roomModalDesc" class="room-info"></p>
+            <p><strong>Price:</strong> <span id="roomModalPrice"></span></p>
+            <p><strong>Capacity:</strong> <span id="roomModalCap"></span> persons</p>
+
+            <div class="room-amenities" id="roomAmenities">
+              <!-- amenities inserted here -->
+            </div>
+
+            <hr>
+
+            <h6>About this room</h6>
+            <p class="room-info" id="roomLongDesc">Comfortable and thoughtfully designed room for relaxation.</p>
+
+            <div class="mt-3 d-flex align-items-center">
+              <button class="btn btn-cta me-2" id="openPaymentBtn">About Payment</button>
+              <a href="rooms.html" class="btn btn-outline-secondary">Explore other rooms</a>
+            </div>
+          </div>
+
+          <div class="col-12 mt-3">
+            <h6>FAQ</h6>
+            <div class="accordion" id="roomFaq">
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="rfaq1">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rcollapse1" aria-expanded="false" aria-controls="rcollapse1">
+                    Is breakfast included?
+                  </button>
+                </h2>
+                <div id="rcollapse1" class="accordion-collapse collapse" aria-labelledby="rfaq1" data-bs-parent="#roomFaq">
+                  <div class="accordion-body">Breakfast can be included depending on the booking rate. Contact us to add breakfast.</div>
+                </div>
+              </div>
+
+              <div class="accordion-item">
+                <h2 class="accordion-header" id="rfaq2">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#rcollapse2" aria-expanded="false" aria-controls="rcollapse2">
+                    Can I request an extra bed?
+                  </button>
+                </h2>
+                <div id="rcollapse2" class="accordion-collapse collapse" aria-labelledby="rfaq2" data-bs-parent="#roomFaq">
+                  <div class="accordion-body">Extra beds are available subject to availability and charge.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Payment</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form id="paymentForm">
+          <div class="mb-3">
+            <label class="form-label">Full name</label>
+            <input class="form-control" type="text" id="payName" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input class="form-control" type="email" id="payEmail" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Card number</label>
+            <input class="form-control" type="text" id="cardNumber" required>
+          </div>
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label">Expiry</label>
+              <input class="form-control" type="text" id="cardExp" placeholder="MM/YY" required>
+            </div>
+            <div class="col-6">
+              <label class="form-label">CVC</label>
+              <input class="form-control" type="text" id="cardCvc" required>
+            </div>
+          </div>
+          <div class="mt-3 text-end">
+            <button class="btn btn-cta" type="submit">Pay Now</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- GALLERY MODAL -->
+<div class="modal fade" id="galleryModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered modal-xl">
+    <div class="modal-content">
+      <div class="modal-header border-0">
+        <h5 class="modal-title" id="galleryModalTitle"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <img src="" id="galleryModalImg" class="img-fluid w-100 mb-3" style="border-radius:8px;object-fit:cover;max-height:420px">
+        <p id="galleryModalDesc" class="text-muted"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CHATBOT MODAL -->
+<div class="modal fade" id="chatbotModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Chat with 7 Crown Support</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <div id="chatWindow" style="height:320px;overflow:auto;border:1px solid #eee;padding:12px;border-radius:8px;background:#fafafa">
+          <!-- messages appended here -->
+        </div>
+
+        <div class="mt-3">
+          <div class="input-group">
+            <input type="text" id="chatInput" class="form-control" placeholder="Ask a question (try: check-in time)">
+            <button class="btn btn-cta" id="sendChat">Send</button>
+          </div>
+          <div class="mt-2">
+            <small class="text-muted">Tip: try asking: "check-in time", "breakfast included", "pet policy"</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
+<script>
+// Hide preloader on load
+window.addEventListener('load', () => {
+  const pre = document.getElementById('preloader');
+  pre.style.transition = 'opacity .4s ease';
+  pre.style.opacity = 0;
+  setTimeout(()=> pre.style.display = 'none', 500);
+});
+
+// Initialize AOS
+AOS.init({ duration: 900, once: true, offset: 60 });
+
+// --- ROOM MODAL HANDLER ---
+document.querySelectorAll('.open-room-modal').forEach(btn=>{
+  btn.addEventListener('click', (e)=>{
+    const title = btn.dataset.roomTitle || 'Room';
+    const img = btn.dataset.roomImg || '';
+    const desc = btn.dataset.roomDesc || '';
+    const price = btn.dataset.roomPrice ? '₦' + Number(btn.dataset.roomPrice).toLocaleString() : 'Contact us';
+    const cap = btn.dataset.roomCapacity || '-';
+
+    document.getElementById('roomModalTitle').textContent = title;
+    document.getElementById('roomModalTitleInner').textContent = title;
+    document.getElementById('roomModalDesc').textContent = desc;
+    document.getElementById('roomModalImg').src = img;
+    document.getElementById('roomModalPrice').textContent = price;
+    document.getElementById('roomModalCap').textContent = cap;
+    document.getElementById('roomLongDesc').textContent = desc + ' This room includes premium linen, 24/7 room service, and daily housekeeping.';
+
+    // Amenities (example)
+    const amenities = ['Free WiFi','Air conditioning','Room service','Breakfast','Flat-screen TV','Mini bar'];
+    const amNode = document.getElementById('roomAmenities');
+    amNode.innerHTML = '';
+    amenities.forEach(a=>{ const s = document.createElement('span'); s.textContent = a; amNode.appendChild(s)});
+
+    // show modal
+    const roomModal = new bootstrap.Modal(document.getElementById('roomModal'));
+    roomModal.show();
+  });
+});
+
+// --- PAYMENT BUTTON ---
+document.getElementById('openPaymentBtn').addEventListener('click', ()=>{
+  const payModal = new bootstrap.Modal(document.getElementById('paymentModal'));
+  payModal.show();
+});
+
+// Payment form submit (demo only)
+document.getElementById('paymentForm').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  alert('Payment submitted (demo).');
+  const pm = bootstrap.Modal.getInstance(document.getElementById('paymentModal'));
+  pm.hide();
+});
+
+// --- GALLERY MODAL HANDLER ---
+document.querySelectorAll('.gallery-item').forEach(item=>{
+  item.addEventListener('click', ()=>{
+    const title = item.dataset.title || '';
+    const desc = item.dataset.desc || '';
+    const src = item.src || item.getAttribute('src');
+    document.getElementById('galleryModalTitle').textContent = title;
+    document.getElementById('galleryModalDesc').textContent = desc;
+    document.getElementById('galleryModalImg').src = src;
+    const gModal = new bootstrap.Modal(document.getElementById('galleryModal'));
+    gModal.show();
+  });
+});
+
+// --- COUNTERS WITH localStorage persistence ---
+const defaultStats = { guestsServed:1250, roomsAvailable:85, awardsWon:10, positiveReviews:98 };
+
+function loadStats(){
+  const raw = localStorage.getItem('hotelStats');
+  if(raw){
+    try{ return JSON.parse(raw);}catch(e){return Object.assign({},defaultStats)}
+  }
+  localStorage.setItem('hotelStats', JSON.stringify(defaultStats));
+  return Object.assign({},defaultStats);
+}
+
+function saveStats(stats){
+  localStorage.setItem('hotelStats', JSON.stringify(stats));
+}
+
+let stats = loadStats();
+
+// Update stats periodically every 1 minute (simulate growth) and persist
+setInterval(()=>{
+  // small random increments
+  stats.guestsServed += Math.floor(Math.random()*5 + 1);
+  stats.roomsAvailable = Math.max(0, stats.roomsAvailable + Math.floor(Math.random()*3 -1));
+  stats.awardsWon += (Math.random() < 0.02)?1:0; // rare
+  stats.positiveReviews = Math.min(100, stats.positiveReviews + (Math.random()<0.25?1:0));
+  saveStats(stats);
+}, 60000);
+
+// function to animate count from 0 to target (saved) whenever visible
+function animateCounter(el, target){
+  let start = 0;
+  el.textContent = '0';
+  const duration = 1200;
+  const stepTime = Math.abs(Math.floor(duration / target)) || 10;
+  const step = Math.ceil(target / (duration/stepTime));
+  function next(){
+    start += step;
+    if(start >= target){ el.textContent = target; return; }
+    el.textContent = start;
+    setTimeout(next, stepTime);
+  }
+  next();
+}
+
+// Observe stats section to re-run animation when scrolled into view
+const statEls = document.querySelectorAll('.counter');
+const statObserver = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      // reset displayed to 0 then animate to stored value
+      const key = entry.target.getAttribute('data-key');
+      const target = stats[key] !== undefined ? stats[key] : 0;
+      entry.target.textContent = '0';
+      animateCounter(entry.target, target);
+    }
+  });
+},{threshold:0.6});
+statEls.forEach(el=> statObserver.observe(el));
+
+// Also update stat DOM every 3 seconds to reflect stored values (so that new values from interval appear on refresh/next scroll)
+setInterval(()=>{
+  stats = loadStats();
+  document.querySelectorAll('.counter').forEach(el=>{
+    const key = el.getAttribute('data-key');
+    if(stats[key] !== undefined){ el.dataset.targetVal = stats[key]; }
+  });
+}, 3000);
+
+// --- CHATBOT (simple pre-set Q/A) ---
+const botAnswers = {
+  'check-in time':'Check-in is from 2:00 PM and check-out is until 12:00 PM.',
+  'breakfast included':'Some rates include breakfast; check your booking details or contact us to add breakfast.',
+  'pet policy':'Pets are allowed in selected rooms. Please contact reception for assistance and charges.',
+  'parking':'We provide limited on-site parking. Please reserve ahead to guarantee a spot.'
+};
+
+function appendChat(message, from='bot'){
+  const win = document.getElementById('chatWindow');
+  const div = document.createElement('div');
+  div.style.marginBottom = '8px';
+  if(from==='user') div.innerHTML = `<div style="text-align:right"><small>You</small><div style="display:inline-block;padding:8px 12px;background:#e9f5ff;border-radius:12px;max-width:80%">${message}</div></div>`;
+  else div.innerHTML = `<div style="text-align:left"><small>Support</small><div style="display:inline-block;padding:8px 12px;background:#fff;border-radius:12px;max-width:80%">${message}</div></div>`;
+  win.appendChild(div);
+  win.scrollTop = win.scrollHeight;
+}
+
+document.getElementById('openChat').addEventListener('click', ()=>{
+  const cm = new bootstrap.Modal(document.getElementById('chatbotModal'));
+  cm.show();
+});
+
+document.getElementById('sendChat').addEventListener('click', ()=>{
+  const q = document.getElementById('chatInput').value.trim().toLowerCase();
+  if(!q) return;
+  appendChat(q,'user');
+  // find best answer
+  let answered = false;
+  Object.keys(botAnswers).forEach(k=>{ if(q.includes(k)) { appendChat(botAnswers[k]); answered = true; }});
+  if(!answered) appendChat('Sorry, I did not understand. Try: check-in time, breakfast included, pet policy.');
+  document.getElementById('chatInput').value = '';
+});
+
+// allow Enter key in chat input
+document.getElementById('chatInput').addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('sendChat').click(); }});
+
+</script>
+</body>
+</html>

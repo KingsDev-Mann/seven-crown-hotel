@@ -1,0 +1,31 @@
+*{
+	box-sizing: border-box;
+	max-width: 100%;
+}
+#logo1{
+	width: 50%;
+
+}
+#sitename{
+	font-size: 60px;
+	font-family: monospace;
+}
+.collapse navbar-collapse ul li{
+	align-content: center;
+
+
+}
+
+center{
+	background: black;
+	color: white;
+}
+#logocontainer{
+	background-image:url(Hotelproj/image/logoidea3.png) ;
+	height: 310px;
+}
+#travel_info{
+	height: 50px;
+	
+
+}
