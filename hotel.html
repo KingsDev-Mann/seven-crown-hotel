@@ -16,6 +16,7 @@
 
 <!-- AOS -->
 <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<link rel="stylesheet" href="assets/modern.css">
 
 <style>
 :root{
@@ -152,6 +153,8 @@ footer a:hover{text-decoration:underline}
 </head>
 <body>
 
+<button class="ai-float" id="openChatFloat" title="Open Crown AI Concierge" aria-label="Open Crown AI Concierge"><i class="fas fa-magic"></i></button>
+
 <!-- PRELOADER -->
 <div id="preloader">
   <div class="logo-wrap">
@@ -177,6 +180,7 @@ footer a:hover{text-decoration:underline}
       <ul class="navbar-nav ms-auto align-items-center">
         <li class="nav-item"><a class="nav-link" href="#">Home</a></li>
         <li class="nav-item"><a class="nav-link" href="rooms.html">Rooms</a></li>
+        <li class="nav-item"><a class="nav-link" href="services.html">Experiences</a></li>
         <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
         <li class="nav-item"><a class="nav-link" href="booking.html">Book Now</a></li>
         <li class="nav-item"><a class="nav-link" href="login.html">Guest Login</a></li>
@@ -412,6 +416,8 @@ footer a:hover{text-decoration:underline}
           <li><a href="#rooms">Rooms</a></li>
           <li><a href="#gallery">Gallery</a></li>
           <li><a href="#booking">Booking</a></li>
+          <li><a href="services.html">Experiences</a></li>
+          <li><a href="contact.html">Contact the hotel</a></li>
         </ul>
       </div>
       <div class="col-md-4">
@@ -419,6 +425,7 @@ footer a:hover{text-decoration:underline}
         <p><i class="fas fa-map-marker-alt"></i> Lagos, Nigeria</p>
         <p><i class="fas fa-phone"></i> +234 800 000 0000</p>
         <p><i class="fas fa-envelope"></i> info@7crownhotel.com</p>
+        <a href="contact.html" class="btn btn-outline-light btn-sm">Message the hotel</a>
         <div>
           <a href="#"><i class="fab fa-facebook fa-lg me-2"></i></a>
           <a href="#"><i class="fab fa-twitter fa-lg me-2"></i></a>
@@ -791,10 +798,12 @@ function appendChat(message, from='bot'){
   win.scrollTop = win.scrollHeight;
 }
 
-document.getElementById('openChat').addEventListener('click', ()=>{
+function openConcierge(){
   const cm = new bootstrap.Modal(document.getElementById('chatbotModal'));
   cm.show();
-});
+}
+document.getElementById('openChat').addEventListener('click', openConcierge);
+document.getElementById('openChatFloat').addEventListener('click', openConcierge);
 
 document.getElementById('sendChat').addEventListener('click', ()=>{
   const q = document.getElementById('chatInput').value.trim().toLowerCase();
